@@ -1,0 +1,17 @@
+[Unit]
+Description=Local llama-swap gateway (loopback only)
+After=default.target
+
+[Service]
+Type=simple
+Environment=LLM_HOME=%h/local-llm
+Environment=PATH=%h/.local/bin:/usr/local/cuda/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=${LLAMA_SWAP_BIN} --config %h/local-llm/config/llama-swap.yaml --listen 127.0.0.1:8080
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target
+

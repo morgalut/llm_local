@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "nutcracker-local": {
+      "command": "python3",
+      "args": ["${LLM_HOME}/scripts/compress-tool-output.py", "--client", "cline-local"]
+    }
+  },
+  "notes": ["Template only; verify Cline schema on target."]
+}
+

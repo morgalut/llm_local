@@ -1,0 +1,11 @@
+# Render only after verifying the installed llama-swap schema on the target.
+host: 127.0.0.1
+port: 8080
+models: {}
+ttl: 300
+healthCheckTimeout: 300
+logDir: ${LLM_HOME}/logs
+# Per-model command requirements to verify against llama-server --help:
+# -c 32768 -ngl 99 -ctk q8_0 -ctv q8_0 --jinja --parallel 1 --flash-attn <VERIFIED_FLAG>
+# OpenAI routes: /v1; Anthropic-compatible route: /v1/messages
+

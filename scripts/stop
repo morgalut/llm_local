@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+mode=${1:-}; LLM_HOME="${LLM_HOME:-$HOME/local-llm}"
+[[ $mode == host || $mode == docker-isolated ]] || { echo "usage: stop host|docker-isolated"; exit 2; }
+if [[ $mode == host ]]; then systemctl --user stop llama-swap; else docker compose -f "$LLM_HOME/docker/docker-compose.yml" down; fi
+

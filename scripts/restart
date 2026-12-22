@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+mode=${1:-}; "$(dirname "$0")/stop" "$mode"; "$(dirname "$0")/start" "$mode"
+

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-llm-cli"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+ui = ["typer>=0.12", "rich>=13"]
+
+[project.scripts]
+llm-cli = "llm_cli:main"
+
+[tool.setuptools]
+py-modules = ["llm_cli"]
+

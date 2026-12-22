@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+mode=${1:-host}; LLM_HOME="${LLM_HOME:-$HOME/local-llm}"
+if [[ $mode == host ]]; then systemctl --user status llama-swap --no-pager; elif [[ $mode == docker-isolated ]]; then docker compose -f "$LLM_HOME/docker/docker-compose.yml" ps; else exit 2; fi
+

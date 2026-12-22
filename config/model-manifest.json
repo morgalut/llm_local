@@ -1,0 +1,42 @@
+{
+  "source_policy": "GGUF or safetensors only; no pickle formats; no trust_remote_code",
+  "models": {
+    "devstral-agent": {
+      "repo": "unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF",
+      "file_patterns": ["*IQ3_S*.gguf"],
+      "alternate_patterns": ["Devstral-Small-2-24B-Instruct-2512-IQ4_XS.gguf"],
+      "format": "gguf",
+      "status": "blocked-requested-IQ3_S-not-listed-by-publisher"
+    },
+    "qwen-plan": {
+      "repo": "unsloth/Qwen3.8-27B-GGUF",
+      "files": ["Qwen3.8-27B-UD-Q3_K_XL.gguf"],
+      "format": "gguf",
+      "sha256": "7b20f0679da6f5c6ec7971e241630f44fe1e123e5c99bfea90c433268b355723",
+      "size_bytes_approx": 13100000000,
+      "text_only": true,
+      "status": "web-verified"
+    },
+    "gpt-oss-fast": {
+      "repo": "ggml-org/gpt-oss-20b-GGUF",
+      "files": ["gpt-oss-20b-MXFP4.gguf"],
+      "format": "gguf",
+      "sha256": "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901",
+      "size_bytes_approx": 12100000000,
+      "status": "web-verified"
+    },
+    "qwen-coder": {
+      "repo": "",
+      "file_patterns": ["*Qwen3-Coder-30B-A3B*Q3_K_M*.gguf", "*Qwen3-Coder-30B-A3B*Q4_K_M*.gguf"],
+      "format": "gguf",
+      "status": "publisher-selection-required"
+    },
+    "gemma-long": {
+      "repo": "",
+      "file_patterns": ["*gemma*4*12b*Q4*.gguf"],
+      "format": "gguf",
+      "status": "publisher-selection-required"
+    }
+  }
+}
+

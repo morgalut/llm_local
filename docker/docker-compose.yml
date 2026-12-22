@@ -1,0 +1,29 @@
+services:
+  llama-inference:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: local-llm/llama-inference:target-built
+    network_mode: "none"
+    read_only: true
+    user: "${LLM_UID:-1000}:${LLM_GID:-1000}"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+      - /run/cache:rw,noexec,nosuid,size=64m
+    volumes:
+      - ${LLM_HOME:-${HOME}/local-llm}/models:/models:ro
+      - ${LLM_HOME:-${HOME}/local-llm}/config:/config:ro
+      - ${LLM_HOME:-${HOME}/local-llm}/logs:/logs:rw
+      - ${LLM_HOME:-${HOME}/local-llm}/run:/run/llama:rw
+    environment:
+      LLAMA_ARG_HOST: /run/llama/llama.sock
+      LLAMA_ARG_PORT: "8080"
+      LLAMA_ARG_MODEL: /models/PLACEHOLDER.gguf
+    gpus: all
+    # No ports are used with network_mode=none. A verified Unix socket may be
+    # relayed to 127.0.0.1:8080 by a host-side socat process on the target.
+
